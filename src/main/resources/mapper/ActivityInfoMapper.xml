@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.oriole.wp.mapper.ActivityInfoMapper">
+
+    <!-- ResultMap -->
+    <resultMap id="ActivityInfoResultMap" type="com.oriole.wp.model.entity.map.user.ActivityInfo">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="desc" column="desc"/>
+        <result property="createTime" column="create_time"/>
+        <result property="createUser" column="create_user"/>
+    </resultMap>
+
+    <!-- Select by ID -->
+    <select id="selectById" resultMap="ActivityInfoResultMap">
+        SELECT
+            *
+        FROM
+            activity_info
+        WHERE
+            activity_info.id = #{id}
+    </select>
+
+    <!-- Insert -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO activity_info
+            (name, description, create_time, create_user)
+        VALUES
+            (#{name}, #{desc}, #{createTime}, #{createUser})
+    </insert>
+
+    <!-- Update -->
+    <update id="update">
+        UPDATE activity_info
+        SET
+            name = #{name},
+            description = #{desc},
+            create_time = #{createTime},
+            create_user = #{createUser}
+        WHERE
+            id = #{id}
+    </update>
+
+    <!-- Delete by ID -->
+    <delete id="deleteById">
+        DELETE FROM activity_info
+        WHERE
+            id = #{id}
+    </delete>
+
+    <select id="selectList" resultMap="ActivityInfoResultMap">
+        SELECT
+            *
+        FROM
+            activity_info
+    </select>
+
+</mapper>

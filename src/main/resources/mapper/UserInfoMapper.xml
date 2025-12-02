@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.oriole.wp.mapper.UserInfoMapper">
+
+    <!-- resultMap映射 -->
+    <resultMap id="UserInfoResultMap" type="com.oriole.wp.model.entity.map.user.UserInfo">
+        <id property="username" column="username" />
+        <result property="password" column="password" />
+        <result property="studentName" column="student_name" />
+        <result property="createTime" column="create_time" />
+        <result property="role" column="role" />
+        <result property="status" column="status" />
+    </resultMap>
+
+    <!-- 插入数据 -->
+    <insert id="insert" parameterType="com.oriole.wp.model.entity.map.user.UserInfo">
+        INSERT INTO user_info (username, password, student_name, create_time, role, status)
+        VALUES (#{username}, #{password}, #{studentName}, #{createTime}, #{role}, #{status})
+    </insert>
+
+    <!-- 根据用户名查询用户 -->
+    <select id="selectByUsername" parameterType="String" resultMap="UserInfoResultMap">
+        SELECT username, password, student_name, create_time, role, status
+        FROM user_info
+        WHERE username = #{username}
+    </select>
+
+    <!-- 根据用户名和密码查询用户 -->
+    <select id="selectByUsernameAndPassword" resultMap="UserInfoResultMap">
+        SELECT username, password, student_name, create_time, role, status
+        FROM user_info
+        WHERE username = #{username} AND password = #{password}
+    </select>
+
+    <!-- 更新用户信息 -->
+    <update id="update" parameterType="com.oriole.wp.model.entity.map.user.UserInfo">
+        UPDATE user_info
+        SET
+        <if test="password != null and password != ''"> password = #{password}, </if>
+            student_name = #{studentName},
+            role = #{role},
+            status = #{status},
+        WHERE username = #{username}
+    </update>
+
+    <!-- 更新用户信息 -->
+    <update id="updatePasswordAndName" parameterType="com.oriole.wp.model.entity.map.user.UserInfo">
+        UPDATE user_info
+        SET
+        <if test="password != null and password != ''"> password = #{password}, </if>
+        student_name = #{studentName},
+        WHERE username = #{username}
+    </update>
+
+    <!-- 查询所有用户信息 -->
+    <select id="selectList" resultMap="UserInfoResultMap">
+        SELECT
+            user_info.username,
+            user_info.student_name,
+            user_info.create_time,
+            user_info.role,
+            user_info.status,
+        FROM
+            user_info
+    </select>
+
+    <delete id="deleteByUsername">
+        DELETE FROM user_info
+        WHERE username = #{username}
+    </delete>
+
+</mapper>

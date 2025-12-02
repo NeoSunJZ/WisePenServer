@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.oriole.wp.mapper.OperateLogInfoMapper">
+
+    <!-- ResultMap -->
+    <resultMap id="OperateLogInfoResultMap" type="com.oriole.wp.model.entity.OperateLogInfo">
+        <id property="id" column="id"/>
+        <result property="username" column="username"/>
+        <result property="operateObj" column="operate_obj"/>
+        <result property="operateObjType" column="operate_obj_type"/>
+        <result property="operateTime" column="operate_time"/>
+        <result property="operateType" column="operate_type"/>
+        <result property="operateDesc" column="operate_desc"/>
+        <result property="operateResult" column="operate_result"/>
+        <result property="url" column="url"/>
+    </resultMap>
+
+
+    <!-- Insert -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO operate_log_info
+            (username, operate_obj, operate_obj_type, operate_time, operate_type, operate_desc, operate_result, url)
+        VALUES
+            (#{username}, #{operateObj}, #{operateObjType}, #{operateTime}, #{operateType}, #{operateDesc}, #{operateResult}, #{url})
+    </insert>
+
+    <!-- Update -->
+    <update id="update">
+        UPDATE operate_log_info
+        SET
+            username = #{username},
+            operate_obj = #{operateObj},
+            operate_obj_type = #{operateObjType},
+            operate_time = #{operateTime},
+            operate_type = #{operateType},
+            operate_desc = #{operateDesc},
+            operate_result = #{operateResult},
+            url = #{url}
+        WHERE
+            id = #{id}
+    </update>
+
+    <select id="selectList" resultMap="OperateLogInfoResultMap">
+        SELECT
+            *
+        FROM
+            operate_log_info
+        WHERE 1=1
+        <if test="username != null and username != ''"> and username like #{username} </if>
+        <if test="operateObjType != null and operateObjType != ''"> and operate_obj_type = #{operateObjType} </if>
+        <if test="operateType != null and operateType != ''"> and operate_type = #{operateType} </if>
+        <if test="operateResult != null and operateResult != ''"> and operate_result = #{operateResult} </if>
+         order by operate_time desc
+    </select>
+
+</mapper>

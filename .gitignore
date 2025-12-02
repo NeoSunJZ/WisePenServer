@@ -1,0 +1,5 @@
+# Logs
+Target/*
+# Editor directories and files
+.vscode/*
+.idea
